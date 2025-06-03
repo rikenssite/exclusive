@@ -1,322 +1,430 @@
+-
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Riken Amitkumar Patel</title>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=location_on" />
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Cost Calculator</title>
     <style>
-  * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
-
-  body {
-    font-family: "Montserrat", sans-serif;
-    transition: background-color 0.5s, color 0.5s;
-    color: var(--body-text);
-    background-color: var(--body-bg);
-    scroll-behavior: smooth; /* Smooth scrolling */
-  }
-
-  nav ul {
-    display: flex;
-    justify-content: center;
-    list-style: none;
-  }
-
-  nav ul li {
-    margin: 0 20px;
-    position: relative; /* Positioning for pseudo-element */
-  }
-
-  nav ul li a {
-    color: var(--header-text);
-    text-decoration: none;
-    font-weight: 700;
-    font-size: 1.2rem;
-    position: relative; /* Positioning for pseudo-element */
-    color: #f1f1f1;
-  }
-
-  nav ul li a::after {
-    content: ""; /* Empty content for the pseudo-element */
-    position: absolute;
-    left: 0;
-    bottom: 0; /* Position at the bottom of the link */
-    width: 100%; /* Full width */
-    height: 2px; /* Height of the underline */
-    background: #ffecec; /* Color of the underline */
-    transform: scaleX(0); /* Start with no width */
-    transition: transform 0.3s ease; /* Transition effect */
-  }
-
-  nav ul li a:hover::after {
-    transform: scaleX(1); /* Scale to full width on hover */
-  }
-
-  /* Hero Section Styling */
-  .hero {
-    height: 100vh;
-    background: var(--hero-bg);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    color: var(--hero-text);
-  }
-
-  .hero h1 {
-    font-size: 4rem;
-    margin-bottom: 20px;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
-  }
-
-  .hero p {
-    font-size: 1.5rem;
-    margin-bottom: 50px;
-  }
-
-  /* General Section Styling */
-  section {
-    padding: 100px 20px;
-    text-align: center;
-    background-color: var(--section-bg);
-    color: var(--section-text);
-    border-bottom: 5px solid var(--section-border);
-    transition: all 0.3s ease;
-  }
-
-  section h2 {
-    font-size: 2.5rem;
-    margin-bottom: 30px;
-    text-transform: uppercase; /* Added uppercase for a cleaner look */
-  }
-
-  section p {
-    font-size: 1.2rem;
-    line-height: 1.6;
-    margin-bottom: 40px;
-  }
-
-  /* About Section Styling */
-  .about-content {
-    max-width: 800px;
-    margin: auto;
-    background: rgba(255, 255, 255, 0.9);
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-    transition: transform 0.3s;
-  }
-
-  .about-content:hover {
-    transform: scale(1.02);
-  }
-
-  /* Education Section */
-  .education-content {
-    margin: auto;
-    max-width: 600px;
-    padding: 20px;
-    border: 2px solid var(--section-border);
-    border-radius: 10px;
-    background: rgba(255, 255, 255, 0.9);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-    transition: transform 0.3s;
-  }
-
-  .education-content ul {
-    list-style-type: none; /* Remove bullets */
-  }
-
-  .education-content ul li {
-    margin: 15px 0; /* Add spacing between items */
-  }
-
-  .education-content a {
-    color: var(--link-color);
-    text-decoration: none; /* Remove underline */
-  }
-
-  .education-content a:hover {
-    border-bottom: 2px solid var(--link-color); /* Hover effect */
-    transform: scale(1.03);
-  }
-
-  /* Social Media Section */
-  .social-icons {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 40px;
-    margin-top: 30px;
-  }
-
-  .social-icons img {
-    width: 50px;
-    height: 50px;
-    transition: transform 0.3s, filter 0.3s;
-    margin-top: 2rem;
-  }
-
-  .social-icons img:hover {
-    transform: scale(1.2);
-    filter: brightness(1.3);
-  }
-
-  /* Contact Section */
-  .contact {
-    margin-top: 20px;
-    font-size: 1.2rem;
-  }
-
-  .contact a {
-    color: var(--link-color);
-    text-decoration: underline; /* Added underline for links */
-    font-weight: bold;
-  }
-
-  /* Light Mode Variables */
-  :root {
-    --header-bg: #f8f8f8;
-    --header-text: #333;
-    --hero-bg: linear-gradient(135deg, #ff8a00, #e52e71);
-    --hero-text: #fff;
-    --section-bg: #ffffff;
-    --section-text: #333;
-    --section-border: #e52e71;
-    --link-color: #e52e71;
-    --body-bg: #f0f0f0;
-    --body-text: #333;
-  }
-
-  @media (max-width: 768px) {
-    .hero h1 {
-      font-size: 2.5rem; /* Responsive font size */
-    }
-    section {
-      padding: 50px 10px; /* Reduce padding on smaller screens */
-    }
-  }
-
-  #linkLocation {
-    text-decoration: none;
-  }
-</style>
-
-  </head>
-  <body>
-    <!-- Hero Section -->
-    <section class="hero">
-      <h1>Riken Amitkumar Patel</h1>
-      <div class="scroll-down"></div>
-      <!-- Navigation -->
-      <nav>
-        <ul>
-          <li><a href="#about">About</a></li>
-          
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="about">
-      <h2 style="margin-bottom: 30px; font-size: 3rem; color: #e52e71">
-        About Me
-      </h2>
-      <div
-        class="about-content"
-        style="border: 2px solid var(--section-border)"
-      >
-        I reside
-          in <strong>Alarsa, GUJ, India - Barrie, ON, Canada</strong>.
-        </p>
-        <div class="social-icons">
-  <a href="https://www.linkedin.com/in/riken-patel007/" target="_blank">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/8/81/LinkedIn_icon.svg" alt="LinkedIn" />
-  </a>
-  <a href="https://github.com/OGpatelriken" target="_blank">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Octicons-mark-github.svg" alt="GitHub" />
-  </a>
-  <a href="https://x.com/iconic_patel" target="_blank">
-    <img src="https://about.x.com/content/dam/about-twitter/x/large-x-logo.png.twimg.1920.png" alt="X" />
-  </a>
-  <a href="https://www.facebook.com/profile.php?id=100079310811860&mibextid=ZbWKwL" target="_blank">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg" alt="Facebook" />
-  </a>
-</div>
-
-      </div>
-
-      <!-- Social Media Section -->
-
-    </section>
-
-  
-    
-
-    <!-- Contact Section -->
-    <section id="contact">
-      <h2>Contact</h2>
-      <p>Feel free to reach out at:</p>
-      <p class="contact">
-        <a href="mailto:rikenincanada@gmail.com">rikenincanada@gmail.com</a>
-      </p>
-      
-    </section>
-
-    <!-- JavaScript for Smooth Scrolling -->
-    <script>
-      
-  document.addEventListener("DOMContentLoaded", () => {
-    // Check if the page has been refreshed already in the current session
-    if (!sessionStorage.getItem("refreshed")) {
-      // If not refreshed, set the flag and reload the page
-      sessionStorage.setItem("refreshed", "true");
-      location.reload();
-    }
-  });
-
-
-      // Function to check the current time and set theme accordingly
-      function setThemeBasedOnTime() {
-        const now = new Date();
-        const hours = now.getHours();
-
-        // Define sunrise and sunset times (24-hour format)
-        const sunrise = 6; // 6 AM
-        const sunset = 18; // 6 PM
-
-        // Switch between light and dark mode based on time
-        if (hours >= sunrise && hours < sunset) {
-          document.body.classList.remove("dark-mode");
-          document.body.classList.add("light-mode");
-        } else {
-          document.body.classList.remove("light-mode");
-          document.body.classList.add("dark-mode");
+        /* General Body and Container Styles */
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f7f6;
+            /* Light background */
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            /* Align to top for longer content */
+            min-height: 100vh;
+            box-sizing: border-box;
         }
-      }
 
-      // Smooth scrolling for internal links
-      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-        anchor.addEventListener("click", function (e) {
-          e.preventDefault();
+        .container {
+            background-color: #ffffff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            /* Max width for larger screens */
+            width: 100%;
+            /* Full width on smaller screens */
+            box-sizing: border-box;
+        }
 
-          document.querySelector(this.getAttribute("href")).scrollIntoView({
-            behavior: "smooth",
-          });
+        /* Header */
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 25px;
+            font-size: 1.8em;
+        }
+
+        /* Form Styling */
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #555;
+            font-size: 0.95em;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="time"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+            box-sizing: border-box;
+            transition: border-color 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        input[type="time"]:focus {
+            border-color: #007bff;
+            /* Highlight on focus */
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+        }
+
+        input[type="submit"] {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 1.1em;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #218838;
+            transform: translateY(-1px);
+        }
+
+        input[type="submit"]:active {
+            transform: translateY(0);
+        }
+
+        /* Separator Line */
+        hr {
+            border: 0;
+            height: 1px;
+            background-color: #eee;
+            margin: 30px 0;
+        }
+
+        /* Results Section */
+        #results {
+            margin-top: 20px;
+            font-size: 0.95em;
+        }
+
+        #results h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.6em;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background-color: #fcfcfc;
+            border: 1px solid #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+            /* Ensures rounded corners on table */
+        }
+
+        th,
+        td {
+            padding: 10px 15px;
+            border: 1px solid #e0e0e0;
+            text-align: left;
+        }
+
+        th {
+            background-color: #e9ecef;
+            color: #495057;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8f8f8;
+            /* Subtle stripe for readability */
+        }
+
+        /* Specific result box for profit share */
+        .result-box {
+            background: #d4edda;
+            /* Light green for success */
+            color: #155724;
+            /* Dark green text */
+            padding: 15px;
+            border: 1px solid #c3e6cb;
+            border-radius: 5px;
+            margin-top: 20px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        /* Error message */
+        .error-message {
+            color: #dc3545;
+            /* Red for error */
+            background-color: #f8d7da;
+            /* Light red background */
+            padding: 15px;
+            border: 1px solid #f5c6cb;
+            border-radius: 5px;
+            margin-top: 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 0.8em;
+            color: #777;
+        }
+
+        /* Responsive Adjustments (Optional, but good practice) */
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .container {
+                padding: 15px;
+            }
+
+            h1 {
+                font-size: 1.6em;
+            }
+
+            input[type="submit"] {
+                font-size: 1em;
+            }
+
+            table {
+                font-size: 0.9em;
+            }
+
+            th,
+            td {
+                padding: 8px 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Job Cost Calculator</h1>
+
+        <form id="costCalculatorForm">
+            <div class="form-group">
+                <label for="employee1">Employee 1 Name:</label>
+                <input type="text" id="employee1" name="employee1" placeholder="e.g., John Doe">
+            </div>
+
+            <div class="form-group">
+                <label for="employee2">Employee 2 Name (optional):</label>
+                <input type="text" id="employee2" name="employee2" placeholder="e.g., Jane Smith">
+            </div>
+
+            <div class="form-group">
+                <label for="jobRevenueTotal">Total Job Revenue (after tax):</label>
+                <input type="number" id="jobRevenueTotal" name="jobRevenueTotal" step="0.01"
+                    placeholder="e.g., 1500.00">
+            </div>
+
+            <div class="form-group">
+                <label for="metalRevenue">Total Revenue from Metal Dump:</label>
+                <input type="number" id="metalRevenue" name="metalRevenue" step="0.01" placeholder="e.g., 250.00">
+            </div>
+
+            <div class="form-group">
+                <label for="employee1Hourly">Employee 1 Hourly Wage ($):</label>
+                <input type="number" id="employee1Hourly" name="employee1Hourly" step="0.01" placeholder="e.g., 25.00">
+            </div>
+
+            <div class="form-group">
+                <label for="employee2Hourly">Employee 2 Hourly Wage ($) (optional):</label>
+                <input type="number" id="employee2Hourly" name="employee2Hourly" step="0.01" placeholder="e.g., 20.00">
+            </div>
+
+            <div class="form-group">
+                <label for="startTime">Employee START Time (HH:MM):</label>
+                <input type="time" id="startTime" name="startTime" value="08:00">
+            </div>
+
+            <div class="form-group">
+                <label for="endTime">Employee END Time (HH:MM):</label>
+                <input type="time" id="endTime" name="endTime" value="16:00">
+            </div>
+
+            <div class="form-group">
+                <label for="fuelTotal">Fuel Total ($):</label>
+                <input type="number" id="fuelTotal" name="fuelTotal" step="0.01" placeholder="e.g., 75.00">
+            </div>
+
+            <div class="form-group">
+                <label for="dumpTotal">Dump Fees Total ($):</label>
+                <input type="number" id="dumpTotal" name="dumpTotal" step="0.01" placeholder="e.g., 120.00">
+            </div>
+
+            <input type="submit" value="Calculate Job Costs">
+        </form>
+
+        <hr>
+        <div id="results">
+        </div>
+
+        <footer>Created by Bernardo Freitas - May 2025</footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('costCalculatorForm');
+            const resultsDiv = document.getElementById('results');
+
+            form.addEventListener('submit', (event) => {
+                event.preventDefault(); // Prevent default form submission
+
+                // Clear previous results/errors
+                resultsDiv.innerHTML = '';
+
+                // Get form values
+                const employee1 = document.getElementById('employee1').value.trim();
+                const employee2 = document.getElementById('employee2').value.trim();
+                const jobRevenueTotal = parseFloat(document.getElementById('jobRevenueTotal').value) || 0;
+                const metalRevenue = parseFloat(document.getElementById('metalRevenue').value) || 0;
+                const employee1Hourly = parseFloat(document.getElementById('employee1Hourly').value) || 0;
+                const employee2Hourly = parseFloat(document.getElementById('employee2Hourly').value) || 0;
+                const startTimeStr = document.getElementById('startTime').value;
+                const endTimeStr = document.getElementById('endTime').value;
+                const fuelTotal = parseFloat(document.getElementById('fuelTotal').value) || 0;
+                const dumpTotal = parseFloat(document.getElementById('dumpTotal').value) || 0;
+
+                try {
+                    // --- Input Validation ---
+                    if (!employee1) {
+                        throw new Error("Employee 1 Name is required.");
+                    }
+                    if (jobRevenueTotal === 0 && metalRevenue === 0) {
+                        throw new Error("Please enter Total Job Revenue or Total Metal Revenue.");
+                    }
+                    if (employee1Hourly === 0 && employee1) {
+                        throw new Error("Employee 1 Hourly Wage cannot be zero if employee name is provided.");
+                    }
+                    if (employee2 && employee2Hourly === 0) {
+                        throw new Error("Employee 2 Hourly Wage cannot be zero if employee name is provided.");
+                    }
+                    if (!startTimeStr || !endTimeStr) {
+                        throw new Error("Start and End times are required.");
+                    }
+
+
+                    // --- Calculations ---
+                    const taxRate = 0.13;
+                    const jobRevenuePreTax = jobRevenueTotal / (1 + taxRate);
+                    const revenueTotal = metalRevenue + jobRevenuePreTax;
+
+                    // Parse time strings and calculate hours worked
+                    // Use a dummy date (e.g., 2000/01/01) for time-only calculations
+                    const startTime = new Date(`2000/01/01 ${startTimeStr}`);
+                    const endTime = new Date(`2000/01/01 ${endTimeStr}`);
+
+                    if (isNaN(startTime) || isNaN(endTime)) {
+                        throw new Error("Invalid start or end time. Please use HH:MM format.");
+                    }
+
+                    let hoursWorked = (endTime - startTime) / (1000 * 60 * 60); // Difference in hours
+                    if (hoursWorked < 0) { // Handle cases where end time is on the next day
+                        hoursWorked += 24;
+                    }
+                    hoursWorked = Math.max(0, hoursWorked); // Ensure hours worked is not negative
+
+                    const employee1Wage = hoursWorked * employee1Hourly;
+                    const employee2Wage = hoursWorked * employee2Hourly;
+                    const employee1Total = employee1Wage * 1.25; // Assuming 1.25 burden rate (wage * 1.25)
+                    const employee2Total = employee2Wage * 1.25; // Assuming 1.25 burden rate
+                    const wagesTotal = employee1Total + employee2Total;
+
+                    const fuelPreTax = fuelTotal / (1 + taxRate);
+                    const dumpPreTax = dumpTotal / (1 + taxRate);
+                    const royalties = jobRevenuePreTax * 0.16; // 16% of job revenue (pre-tax)
+                    const totalExpenses = wagesTotal + fuelPreTax + dumpPreTax + royalties;
+
+                    const totalCogs = revenueTotal !== 0 ? totalExpenses / revenueTotal : 0;
+                    const cogPercentage = totalCogs * 100;
+
+                    let profitShare = 0;
+                    if (cogPercentage < 47) {
+                        profitShare = revenueTotal * 0.03;
+                    } else if (cogPercentage >= 47 && cogPercentage < 48) {
+                        profitShare = revenueTotal * 0.02;
+                    } else if (cogPercentage >= 48 && cogPercentage < 49) {
+                        profitShare = revenueTotal * 0.01;
+                    } else {
+                        profitShare = 0;
+                    }
+                    profitShare = Math.max(0, profitShare); // Ensure profit share is not negative
+
+                    let profitShareText;
+                    // Dynamically build employee names for the profit share text
+                    const employeesForShare = [];
+                    if (employee1) employeesForShare.push(employee1);
+                    if (employee2) employeesForShare.push(employee2);
+                    const sharedByText = employeesForShare.length > 0 ? ` shared by ${employeesForShare.join(' and ')}` : '';
+
+                    if (profitShare > 0) {
+                        profitShareText = `Total Daily Profit Share = $${profitShare.toFixed(2)}${sharedByText}`;
+                    } else {
+                        profitShareText = "No Profit Share today.";
+                    }
+
+                    // Display results
+                    resultsDiv.innerHTML = `
+                        <h2>Results:</h2>
+                        <table>
+                            <tr><th colspan="2">Revenue Details</th></tr>
+                            <tr><td>Job Revenue (Pre-Tax):</td><td>$${jobRevenuePreTax.toFixed(2)}</td></tr>
+                            <tr><td>Metal Revenue:</td><td>$${metalRevenue.toFixed(2)}</td></tr>
+                            <tr><td><strong>Total Revenue:</strong></td><td><strong>$${revenueTotal.toFixed(2)}</strong></td></tr>
+
+                            <tr><th colspan="2">Time & Wages</th></tr>
+                            <tr><td>Hours Worked:</td><td>${hoursWorked.toFixed(2)} hours</td></tr>
+                            <tr><td>${employee1} Wage:</td><td>$${employee1Wage.toFixed(2)}</td></tr>
+                            <tr><td>${employee1} Burden:</td><td>$${employee1Total.toFixed(2)}</td></tr>
+                            ${employee2 ? `<tr><td>${employee2} Wage:</td><td>$${employee2Wage.toFixed(2)}</td></tr>` : ''}
+                            ${employee2 ? `<tr><td>${employee2} Burden:</td><td>$${employee2Total.toFixed(2)}</td></tr>` : ''}
+                            <tr><td><strong>Total Wages (with burden):</strong></td><td><strong>$${wagesTotal.toFixed(2)}</strong></td></tr>
+
+                            <tr><th colspan="2">Expenses</th></tr>
+                            <tr><td>Royalties (16% of job revenue):</td><td>$${royalties.toFixed(2)}</td></tr>
+                            <tr><td>Fuel (Pre-Tax):</td><td>$${fuelPreTax.toFixed(2)}</td></tr>
+                            <tr><td>Dump Fees (Pre-Tax):</td><td>$${dumpPreTax.toFixed(2)}</td></tr>
+                            <tr><td><strong>Total Expenses:</strong></td><td><strong>$${totalExpenses.toFixed(2)}</strong></td></tr>
+
+                            <tr><th colspan="2">Summary</th></tr>
+                            <tr><td><strong>COGS Percentage:</strong></td><td><strong>${cogPercentage.toFixed(2)}%</strong></td></tr>
+                        </table>
+
+                        <div class="result-box">
+                            <strong>${profitShareText}</strong>
+                        </div>
+                    `;
+                } catch (error) {
+                    resultsDiv.innerHTML = `<p class="error-message">Error: ${error.message}</p>`;
+                }
+            });
         });
-      });
-
-      // Call the function to set the theme on page load
-      setThemeBasedOnTime();
-
-      // Optionally, you can set an interval to update the theme in case the page is open for a long time
-      setInterval(setThemeBasedOnTime, 60000); // Check every minute
     </script>
-  </body>
+</body>
+
 </html>
